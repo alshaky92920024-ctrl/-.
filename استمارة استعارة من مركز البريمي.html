@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>استمارة استعارة وإرجاع من مركز العلوم والابتكار - البريمي</title>
+  <style>
+    :root{font-family:"Segoe UI", Tahoma, Arial, sans-serif}
+    body{margin:0;padding:20px;background:#f6f8fa;color:#0b2545}
+    .container{max-width:980px;margin:0 auto;background:#fff;border-radius:12px;padding:18px;box-shadow:0 6px 18px rgba(10,20,40,0.07)}
+    header{display:flex;align-items:center;justify-content:space-between;gap:10px;background-color:#008b8b;color:#ffeb3b;padding:12px;border-radius:10px}
+    h1{font-size:20px;margin:0}
+    .tabs{margin-top:18px;display:flex;gap:8px}
+    .tab{padding:10px 14px;border-radius:8px;cursor:pointer;border:1px solid transparent}
+    .tab.active{background:#0b2545;color:#fff}
+    form{margin-top:16px}
+    .row{display:flex;gap:12px;flex-wrap:wrap}
+    .field{flex:1 1 220px;display:flex;flex-direction:column;margin-bottom:10px}
+    label{font-weight:600;margin-bottom:6px;font-size:14px}
+    input[type="text"],input[type="date"],select,textarea{padding:8px 10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff}
+    textarea{min-height:66px;resize:vertical}
+    .devices{margin-top:12px;border:1px dashed #e2e8f0;padding:10px;border-radius:8px}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:8px;border-bottom:1px solid #eef2f6;text-align:right}
+    th{background:#f1f5f9}
+    .note{font-weight:bold;color:#d97706;margin-top:10px;line-height:1.6}
+    .actions{display:flex;gap:8px;justify-content:flex-start;margin-top:12px;align-items:center}
+    button{padding:8px 12px;border-radius:8px;border:none;cursor:pointer}
+    .btn-primary{background:#0b2545;color:#fff}
+    footer{margin-top:18px;font-size:13px;color:#475569}
+    @media (max-width:640px){.row{flex-direction:column}.field{flex:1 1 auto}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>استمارة استعارة وإرجاع من مركز العلوم والابتكار - البريمي</h1>
+      <div style="text-align:left;font-size:12px;color:#ffeb3b">نسخة إلكترونية</div>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <div class="tab active" id="tab-borrow">استعارة</div>
+      <div class="tab" id="tab-return">إرجاع</div>
+    </div>
+
+    <!-- استمارة الاستعارة -->
+    <form id="form-borrow">
+      <div class="row">
+        <div class="field"><label>اسم المستعير</label><input id="borrower-name" type="text"></div>
+        <div class="field"><label>رقم الهاتف</label><input id="borrower-phone" type="text" placeholder="مثال: 9xxxxxxx"></div>
+        <div class="field"><label>نوع الاستعارة</label><select id="borrow-type"><option>أدوات الابتكار</option><option>أدوات الروبوت والطائرات بلا طيار</option></select></div>
+        <div class="field"><label>التاريخ</label><input id="borrow-date" type="date"></div>
+        <div class="field"><label>الجهة / المدرسة</label><input id="institution" type="text"></div>
+        <div class="field"><label>رقم الحقيبة</label><input id="bag-number" type="text"></div>
+        <div class="field"><label>تاريخ الإرجاع المتوقع</label><input id="expected-return" type="date"></div>
+        <div class="field"><label>موظف الاستعارة</label><select id="staff-borrow"><option>علي المقبالي</option><option>نورة العيسائية</option><option>أمنة الساعدية</option><option>سعيد المزيدي</option><option>أماني الكلبانية</option><option>سالم المزاحمي</option></select></div>
+      </div>
+
+      <div class="devices" id="devices-borrow">
+        <label>بيانات الأجهزة والأدوات المستعارة</label>
+        <table><thead><tr><th>الوصف</th><th></th></tr></thead><tbody></tbody></table>
+        <button type="button" id="add-borrow-device">+ إضافة سطر</button>
+        <div class="note">تم استلام الجهاز المستعار بحالة جيدة وكاملة ومرتبة وتُرجع مرتبة ومكتملة، ويتحمل المستعير أي فقد في الأجهزة المستعارة.</div>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="save-borrow" class="btn-primary">حفظ وإرسال</button>
+      </div>
+    </form>
+
+    <!-- استمارة الإرجاع -->
+    <form id="form-return" style="display:none;">
+      <div class="row">
+        <div class="field"><label>اسم المستعير</label><input id="returner-name" type="text"></div>
+        <div class="field"><label>رقم الهاتف</label><input id="returner-phone" type="text" placeholder="مثال: 9xxxxxxx"></div>
+        <div class="field"><label>نوع الاستعارة</label><select id="return-type"><option>أدوات الابتكار</option><option>أدوات الروبوت والطائرات بلا طيار</option></select></div>
+        <div class="field"><label>تاريخ الإرجاع</label><input id="return-date" type="date"></div>
+        <div class="field"><label>الجهة / المدرسة</label><input id="institution-return" type="text"></div>
+        <div class="field"><label>رقم الحقيبة</label><input id="bag-number-return" type="text"></div>
+        <div class="field"><label>موظف الإرجاع</label><select id="staff-return"><option>علي المقبالي</option><option>نورة العيسائية</option><option>أمنة الساعدية</option><option>سعيد المزيدي</option><option>أماني الكلبانية</option><option>سالم المزاحمي</option></select></div>
+      </div>
+
+      <div class="devices" id="devices-return">
+        <label>بيانات الأجهزة والأدوات المُعادة</label>
+        <table><thead><tr><th>الوصف</th><th></th></tr></thead><tbody></tbody></table>
+        <button type="button" id="add-return-device">+ إضافة سطر</button>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="save-return" class="btn-primary">حفظ وإرسال</button>
+      </div>
+    </form>
+
+    <footer>© مركز العلوم والابتكار - البريمي</footer>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded',()=>{
+      const sheetURL='https://script.google.com/macros/s/AKfycby2mdhonsZkFfSKVkzTvBu8z3k0Z57BlaG7yAE5f7UgoK7VTUnZtlczcUbavWfJ2X5x/exec';
+      const noteText='تم الاستلام بحالة جيدة ومرتبة وتُرجع مرتبة ومكتملة، ويتحمل المستعير أي فقد في الأجهزة المستعارة.';
+
+      document.getElementById('tab-borrow').addEventListener('click',()=>showTab('borrow'));
+      document.getElementById('tab-return').addEventListener('click',()=>showTab('return'));
+
+      function showTab(tab){
+        document.getElementById('form-borrow').style.display=(tab==='borrow')?'block':'none';
+        document.getElementById('form-return').style.display=(tab==='return')?'block':'none';
+        document.getElementById('tab-borrow').classList.toggle('active',tab==='borrow');
+        document.getElementById('tab-return').classList.toggle('active',tab==='return');
+      }
+
+      function addRow(tableId){
+        const tbody=document.querySelector(`#${tableId} tbody`);
+        const tr=document.createElement('tr');
+        tr.innerHTML=`<td><input type='text' placeholder='وصف الجهاز أو الأداة'></td><td><button type='button' class='small'>حذف</button></td>`;
+        tbody.appendChild(tr);
+        tr.querySelector('button').addEventListener('click',()=>tr.remove());
+      }
+      document.getElementById('add-borrow-device').addEventListener('click',()=>addRow('devices-borrow'));
+      document.getElementById('add-return-device').addEventListener('click',()=>addRow('devices-return'));
+
+      async function saveAndSend(data,message){
+        await fetch(sheetURL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+        sendWhatsApp(data.phone,message);
+      }
+
+      function sendWhatsApp(phone,message){
+        const formatted=formatPhone(phone);
+        if(!formatted)return alert('رقم الهاتف غير صالح');
+        const url=`https://api.whatsapp.com/send?phone=${formatted}&text=${message}`;
+        window.open(url,'_blank');
+      }
+
+      document.getElementById('save-borrow').addEventListener('click',()=>{
+        const data=collectData('borrow');
+        const msg=buildMessage('استعارة',data);
+        saveAndSend(data,msg);
+      });
+      document.getElementById('save-return').addEventListener('click',()=>{
+        const data=collectData('return');
+        const msg=buildMessage('إرجاع',data);
+        saveAndSend(data,msg);
+      });
+
+      function collectData(type){
+        const b=type==='borrow';
+        return {
+          type:b?'استعارة':'إرجاع',
+          name:document.getElementById(`${b?'borrow':'return'}er-name`).value,
+          phone:document.getElementById(`${b?'borrow':'return'}er-phone`).value,
+          institution:document.getElementById(b?'institution':'institution-return').value,
+          bag:document.getElementById(b?'bag-number':'bag-number-return').value,
+          date:document.getElementById(b?'borrow-date':'return-date').value,
+          borrowType:document.getElementById(b?'borrow-type':'return-type').value,
+          staff:document.getElementById(b?'staff-borrow':'staff-return').value,
+          devices:Array.from(document.querySelectorAll(`#devices-${type} tbody tr`)).map(tr=>{
+            const i=tr.querySelector('input');
+            return i.value?`${i.value}`:null;
+          }).filter(Boolean).join('; '),
+          expected:b?document.getElementById('expected-return').value:'',
+          note:b?noteText:''
+        };
+      }
+
+      function buildMessage(mode,data){
+        const devices=data.devices?`\nالأجهزة:\n- ${data.devices.replaceAll(';','\n-')}`:'';
+        const extra=data.expected?`\nتاريخ الإرجاع المتوقع: ${data.expected}`:'';
+        const staffLine=`\nموظف ${mode}: ${data.staff}`;
+        const noteLine=data.note?`\n\n${data.note}`:'';
+        return encodeURIComponent(`مرحبًا ${data.name}!\nتم تسجيل ${mode}.\nالنوع: ${data.borrowType}\nالتاريخ: ${data.date}\nالجهة: ${data.institution}\nرقم الحقيبة: ${data.bag}${extra}${staffLine}${devices}${noteLine}`);
+      }
+
+      function formatPhone(num){
+        if(!num)return null;
+        const d=num.replace(/\D/g,'');
+        if(d.startsWith('968'))return d;
+        if(d.length===8)return '968'+d;
+        return d;
+      }
+    });
+  </script>
+</body>
+</html>
